@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block body %}
+<h2>لوحة الادمن</h2>
+<h3>المستخدمون</h3>
+<ul>
+    {% for u in users %}
+    <li>{{ u.name }} - {{ u.role }}</li>
+    {% endfor %}
+</ul>
+<h3>الصفوف</h3>
+<ul>
+    {% for c in classes %}
+    <li>{{ c.name }}</li>
+    {% endfor %}
+</ul>
+<p><a href="/admin/import">استيراد من ملف Excel</a></p>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block body %}
+<h2>لوحة الاداري: {{ staff.name }}</h2>
+<p>سجلات اليوم: {{ date }}</p>
+<table border="1" cellpadding="4">
+    <tr>
+        <th>الصف</th>
+        <th>اجمالي</th>
+        <th>حاضر</th>
+        <th>غائب</th>
+    </tr>
+    {% for s in stats %}
+    <tr>
+        <td>{{ s.class.name }}</td>
+        <td>{{ s.total }}</td>
+        <td>{{ s.present }}</td>
+        <td>{{ s.absent }}</td>
+    </tr>
+    {% endfor %}
+</table>
+<p>
+    <a href="/export/daily_pdf">تحميل تقرير اليوم PDF</a> |
+    <a href="/export/daily_excel">تحميل ملف Excel اليوم</a>
+</p>
+{% endblock %}

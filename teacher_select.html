@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block body %}
+<h2>دخول المعلم (اختيار اسم والصف)</h2>
+<form method="post">
+    <label>المعلم: <select name="teacher_id">
+            {% for t in teachers %}
+            <option value="{{ t.id }}">{{ t.name }}</option>
+            {% endfor %}
+        </select></label>
+    <label>الصف: <select name="class_id">
+            {% for c in classes %}
+            <option value="{{ c.id }}">{{ c.name }}</option>
+            {% endfor %}
+        </select></label>
+    <button type="submit">دخول</button>
+</form>
+{% endblock %}

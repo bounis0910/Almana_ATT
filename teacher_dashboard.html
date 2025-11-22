@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block body %}
+<h2>لوحة المعلم: {{ teacher.name }} - {{ assigned_class.name }}</h2>
+<p>التوقيت الحالي للحصة: {% if period %}{{ period }}{% else %}لا توجد حصة الآن{% endif %}</p>
+<form method="post">
+    <table border="1" cellpadding="4">
+        <tr>
+            <th>الطالب</th>
+            <th>حضور</th>
+            <th>غياب</th>
+        </tr>
+        {% for s in students %}
+        <tr>
+            <td>{{ s.name }}</td>
+            <td><input type="radio" name="status_{{ s.id }}" value="present" checked></td>
+            <td><input type="radio" name="status_{{ s.id }}" value="absent"></td>
+        </tr>
+        {% endfor %}
+    </table>
+    <button type="submit">حفظ الحضور</button>
+</form>
+{% endblock %}
